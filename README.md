@@ -58,14 +58,7 @@ This project is developed as part of the Flipr Placement Drive Full Stack Task.
 
 ---
 
-## ⚙️ How to Run the Project Locally
-
-### Frontend
-```bash
-npm install
-npm start
-
-📌 Notes
+## 📌 Notes
 
 This is a full stack MERN-based project
 
@@ -77,3 +70,11 @@ Admin panel is separated from the public landing page
 
 Ayush Kumar Newait
 GitHub: https://github.com/newaitayush
+
+## ⚙️ How to Run the Project Locally
+
+### Frontend
+```bash
+npm install
+npm start
+---
