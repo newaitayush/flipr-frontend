@@ -1,0 +1,159 @@
+/* ====== PAGE BACKGROUND ====== */
+.admin-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #6a6ff5, #8a5cff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  font-family: "Inter", sans-serif;
+}
+
+/* ====== MAIN CARD ====== */
+.admin-container {
+  background: #ffffff;
+  width: 100%;
+  max-width: 1200px;
+  border-radius: 20px;
+  padding: 40px 50px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+}
+
+/* ====== TITLE ====== */
+.admin-title {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 30px;
+}
+
+/* ====== TABS ====== */
+.admin-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 35px;
+  flex-wrap: wrap;
+}
+
+.admin-tabs button {
+  padding: 12px 22px;
+  border-radius: 10px;
+  border: none;
+  background: #f1f1f1;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.admin-tabs button:hover {
+  background: #e0e0ff;
+}
+
+.admin-tabs button.active {
+  background: linear-gradient(135deg, #6a6ff5, #8a5cff);
+  color: white;
+  box-shadow: 0 8px 20px rgba(106, 111, 245, 0.35);
+}
+
+/* ====== CONTENT CARD ====== */
+.admin-content {
+  background: #fafafa;
+  border-radius: 16px;
+  padding: 35px;
+}
+
+/* ====== FORMS ====== */
+.admin-form {
+  max-width: 600px;
+}
+
+.admin-form h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.admin-form input,
+.admin-form textarea {
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.admin-form input:focus,
+.admin-form textarea:focus {
+  border-color: #6a6ff5;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(106, 111, 245, 0.15);
+}
+
+.admin-form textarea {
+  resize: none;
+}
+
+/* ====== BUTTON ====== */
+.admin-form button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #6a6ff5, #8a5cff);
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.admin-form button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 25px rgba(106, 111, 245, 0.4);
+}
+
+.admin-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ====== MESSAGE ====== */
+.form-message {
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+/* ====== TABLES ====== */
+.admin-table h2 {
+  margin-bottom: 20px;
+}
+
+.admin-table table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 14px 16px;
+  text-align: left;
+}
+
+.admin-table th {
+  background: #f3f3ff;
+  font-weight: 700;
+}
+
+.admin-table tr:nth-child(even) {
+  background: #fafafa;
+}
+
+.admin-table tr:hover {
+  background: #f0f0ff;
+}

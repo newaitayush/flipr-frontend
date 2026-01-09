@@ -1,24 +1,34 @@
-import logo from './logo.svg';
-import './App.css';
+import React from 'react';
+import { Routes, Route } from 'react-router-dom';
+
+import Hero from './components/Hero';
+import WhyChooseUs from './components/WhyChooseUs';
+import Projects from './components/Projects';
+import Clients from './components/Clients';
+import Newsletter from './components/Newsletter';
+import Footer from './components/Footer';
+
+import AdminPanel from './admin/AdminPanel';
+
+function LandingPage() {
+  return (
+    <>
+      <Hero />
+      <WhyChooseUs />
+      <Projects />
+      <Clients />
+      <Newsletter />
+      <Footer />
+    </>
+  );
+}
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Routes>
+      <Route path="/" element={<LandingPage />} />
+      <Route path="/admin" element={<AdminPanel />} />
+    </Routes>
   );
 }
 
