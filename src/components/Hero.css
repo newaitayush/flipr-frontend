@@ -174,3 +174,47 @@
     padding: 25px 15px;
   }
 }
+
+/* Contact Form Messages Styling - Add this at the END of Hero.css */
+
+.contact-message {
+  margin-top: 15px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  animation: slideDown 0.3s ease-out;
+}
+
+.contact-form .success-message {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.contact-form .error-message {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+/* Animation for messages */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile responsive for messages */
+@media (max-width: 480px) {
+  .contact-message {
+    font-size: 13px;
+    padding: 10px 15px;
+  }
+}

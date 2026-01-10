@@ -9,21 +9,25 @@ function Newsletter() {
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setSuccessMessage('');
-    setErrorMessage('');
+  e.preventDefault();
+  setLoading(true);
+  setSuccessMessage('');
+  setErrorMessage('');
 
-    try {
-      await subscribeNewsletter(email);
-      setSuccessMessage('Thank you for subscribing to our newsletter!');
-      setEmail('');
-    } catch (error) {
-      setErrorMessage('Failed to subscribe. Please try again.');
-    } finally {
-      setLoading(false);
-    }
-  };
+  try {
+    console.log('Sending email:', email); // 👈 Check kya bhej rahe ho
+    const result = await subscribeNewsletter(email);
+    console.log('Success response:', result); // 👈 Response dekho
+    setSuccessMessage('Thank you for subscribing to our newsletter!');
+    setEmail('');
+  } catch (error) {
+    console.log('Full error:', error); // 👈 Pura error dekho
+    console.log('Error response:', error.response?.data); // 👈 Backend error message
+    setErrorMessage('Failed to subscribe. Please try again.');
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <section className="newsletter-section">

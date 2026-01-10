@@ -28,16 +28,36 @@ function Hero() {
     setErrorMessage('');
 
     try {
-      await submitContactForm(formData);
+      const result = await submitContactForm(formData);
+      console.log('Contact form success:', result);
+      
+      // Success message set karo
       setSuccessMessage('Thank you! Your message has been sent successfully.');
+      
+      // Form clear karo
       setFormData({
         fullName: '',
         email: '',
         mobile: '',
         city: ''
       });
+      
+      // 5 seconds baad success message hide karo
+      setTimeout(() => {
+        setSuccessMessage('');
+      }, 5000);
+      
     } catch (error) {
-      setErrorMessage('Oops! Something went wrong. Please try again.');
+      console.log('Contact form error:', error.response?.data);
+      
+      // Error message show karo
+      const errorMsg = error.response?.data?.message || 'Oops! Something went wrong. Please try again.';
+      setErrorMessage(errorMsg);
+      
+      // 5 seconds baad error message hide karo
+      setTimeout(() => {
+        setErrorMessage('');
+      }, 5000);
     } finally {
       setLoading(false);
     }
@@ -110,6 +130,7 @@ function Hero() {
                   onChange={handleChange}
                   required
                   pattern="[0-9]{10}"
+                  title="Please enter 10 digit mobile number"
                   className="form-input"
                 />
               </div>
@@ -135,11 +156,15 @@ function Hero() {
               </button>
 
               {successMessage && (
-                <div className="success-message">{successMessage}</div>
+                <div className="success-message contact-message">
+                  ✅ {successMessage}
+                </div>
               )}
               
               {errorMessage && (
-                <div className="error-message">{errorMessage}</div>
+                <div className="error-message contact-message">
+                  ❌ {errorMessage}
+                </div>
               )}
             </form>
           </div>
