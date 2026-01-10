@@ -1,7 +1,7 @@
 import axios from 'axios';
 
-// Update this base URL with your backend URL
-const API_BASE_URL = 'https://flipr-backend-fjq7.onrender.com/';
+// Your deployed backend URL
+const API_BASE_URL = 'https://flipr-backend-fjq7.onrender.com/api';
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -14,12 +14,11 @@ const api = axios.create({
 export const getProjects = async () => {
   try {
     const response = await api.get('/projects');
-    // This handles both response formats
-    const data = response.data;
-    return Array.isArray(data) ? data : (data.projects || []);
+    // Extract data from response (backend sends {success, data})
+    return Array.isArray(response.data.data) ? response.data.data : [];
   } catch (error) {
     console.error('Error fetching projects:', error);
-    throw error;
+    return [];
   }
 };
 
@@ -27,10 +26,11 @@ export const getProjects = async () => {
 export const getClients = async () => {
   try {
     const response = await api.get('/clients');
-    return response.data;
+    // Extract data from response (backend sends {success, data})
+    return Array.isArray(response.data.data) ? response.data.data : [];
   } catch (error) {
     console.error('Error fetching clients:', error);
-    throw error;
+    return [];
   }
 };
 
